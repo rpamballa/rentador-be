@@ -6,7 +6,7 @@ plugins {
     id("io.spring.dependency-management") version "1.1.6"
 }
 
-group = "com.matador"
+group = "com.rentador"
 version = "0.1.0-SNAPSHOT"
 
 java {

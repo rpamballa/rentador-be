@@ -9,7 +9,7 @@ spring:
 sentry:
   dsn:
 
-matador:
+rentador:
   # Empty external keys -> mock identity provider, ephemeral JWT keypair.
   stripe:
     secret-key:
@@ -17,4 +17,4 @@ matador:
 
 logging:
   level:
-    com.matador: INFO
+    com.rentador: INFO

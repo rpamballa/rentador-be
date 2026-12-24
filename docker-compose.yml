@@ -1,24 +1,24 @@
 services:
   postgres:
     image: postgis/postgis:16-3.4
-    container_name: matador-postgres
+    container_name: rentador-postgres
     environment:
-      POSTGRES_DB: matador
-      POSTGRES_USER: matador
-      POSTGRES_PASSWORD: matador
+      POSTGRES_DB: rentador
+      POSTGRES_USER: rentador
+      POSTGRES_PASSWORD: rentador
     ports:
       - "5432:5432"
     volumes:
-      - matador-pgdata:/var/lib/postgresql/data
+      - rentador-pgdata:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U matador -d matador"]
+      test: ["CMD-SHELL", "pg_isready -U rentador -d rentador"]
       interval: 5s
       timeout: 5s
       retries: 10
 
   mailpit:
     image: axllent/mailpit:latest
-    container_name: matador-mailpit
+    container_name: rentador-mailpit
     ports:
       - "1025:1025"   # SMTP
       - "8025:8025"   # Web UI
@@ -27,7 +27,7 @@ services:
 
   backend:
     build: .
-    container_name: matador-backend
+    container_name: rentador-backend
     depends_on:
       postgres:
         condition: service_healthy
@@ -35,13 +35,13 @@ services:
       - "8080:8080"
     environment:
       SPRING_PROFILES_ACTIVE: dev
-      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/matador
-      SPRING_DATASOURCE_USERNAME: matador
-      SPRING_DATASOURCE_PASSWORD: matador
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/rentador
+      SPRING_DATASOURCE_USERNAME: rentador
+      SPRING_DATASOURCE_PASSWORD: rentador
       SPRING_MAIL_HOST: mailpit
       SPRING_MAIL_PORT: 1025
     profiles:
       - full
 
 volumes:
-  matador-pgdata:
+  rentador-pgdata:

@@ -12,5 +12,11 @@ springdoc:
 
 logging:
   level:
-    com.matador: DEBUG
+    com.rentador: DEBUG
     org.springframework.modulith: INFO
+
+rentador:
+  cors:
+    allowed-origins:
+      - http://localhost:4200
+      - http://localhost:4201

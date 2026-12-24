@@ -1,1 +1,1 @@
-rootProject.name = "matador-backend"
+rootProject.name = "rentador-backend"

@@ -1,10 +1,10 @@
 spring:
   application:
-    name: matador-backend
+    name: rentador-backend
   datasource:
-    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/matador}
-    username: ${SPRING_DATASOURCE_USERNAME:matador}
-    password: ${SPRING_DATASOURCE_PASSWORD:matador}
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/rentador}
+    username: ${SPRING_DATASOURCE_USERNAME:rentador}
+    password: ${SPRING_DATASOURCE_PASSWORD:rentador}
   jpa:
     hibernate:
       ddl-auto: validate
@@ -49,6 +49,7 @@ management:
         enabled: true
 
 springdoc:
+  default-produces-media-type: application/json
   api-docs:
     path: /v3/api-docs
   swagger-ui:
@@ -61,13 +62,24 @@ sentry:
   environment: ${SENTRY_ENVIRONMENT:dev}
   traces-sample-rate: 0.0
 
-matador:
+rentador:
+  bootstrap-admin:
+    # First-admin provisioning for production (see StaffUserBootstrap, prod profile only). When the
+    # staff_user table is empty and both values are set, one ADMIN account is created on startup.
+    # Blank by default; if left blank in prod a non-fatal WARNING is logged and startup continues.
+    email: ${RENTADOR_BOOTSTRAP_ADMIN_EMAIL:}
+    password: ${RENTADOR_BOOTSTRAP_ADMIN_PASSWORD:}
+  cors:
+    # Cross-origin browser clients allowed to call the API. Empty by default (no cross-origin);
+    # dev origins are set in application-dev.yml. allowCredentials=true forbids "*", so origins
+    # must be listed explicitly per environment.
+    allowed-origins: []
   jwt:
     private-key-pem: ${JWT_PRIVATE_KEY:}
     public-key-pem: ${JWT_PUBLIC_KEY:}
     access-ttl-minutes: 15
     refresh-ttl-days: 30
-    issuer: https://api.matador.com
+    issuer: https://api.rentador.com
   stripe:
     secret-key: ${STRIPE_SECRET_KEY:}
     webhook-secret: ${STRIPE_WEBHOOK_SECRET:}
@@ -82,7 +94,7 @@ matador:
     from-number: ${TWILIO_FROM_NUMBER:}
   postmark:
     server-token: ${POSTMARK_SERVER_TOKEN:}
-    from-address: ${POSTMARK_FROM_ADDRESS:no-reply@matador.com}
+    from-address: ${POSTMARK_FROM_ADDRESS:no-reply@rentador.com}
   storage:
     r2-account-id: ${R2_ACCOUNT_ID:}
     r2-access-key: ${R2_ACCESS_KEY:}

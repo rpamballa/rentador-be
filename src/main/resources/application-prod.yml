@@ -1,3 +1,15 @@
+server:
+  servlet:
+    session:
+      # Cross-site SPA over HTTPS: SameSite=None requires Secure, and the cookie is HttpOnly so
+      # JS cannot read the session id. These are prod-only — dev runs on plain http://localhost
+      # where SameSite=None;Secure cookies are rejected, so dev keeps the framework defaults.
+      timeout: 30m
+      cookie:
+        secure: true
+        http-only: true
+        same-site: none
+
 springdoc:
   # Live spec is generated/published via CI; UI is disabled in production.
   swagger-ui:
@@ -11,5 +23,5 @@ sentry:
 
 logging:
   level:
-    com.matador: INFO
+    com.rentador: INFO
     root: WARN

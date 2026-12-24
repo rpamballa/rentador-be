@@ -17,8 +17,8 @@ FROM eclipse-temurin:21-jre AS runtime
 WORKDIR /app
 
 # Run as non-root.
-RUN groupadd --system matador && useradd --system --gid matador --home /app matador
-USER matador
+RUN groupadd --system rentador && useradd --system --gid rentador --home /app rentador
+USER rentador
 
 COPY --from=build /workspace/build/libs/*.jar app.jar
 

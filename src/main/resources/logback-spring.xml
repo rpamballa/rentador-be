@@ -21,7 +21,7 @@
                 <includeMdcKeyName>trace_id</includeMdcKeyName>
                 <includeMdcKeyName>user_id</includeMdcKeyName>
                 <includeMdcKeyName>trip_id</includeMdcKeyName>
-                <customFields>{"service":"matador-backend"}</customFields>
+                <customFields>{"service":"rentador-backend"}</customFields>
             </encoder>
         </appender>
         <root level="INFO">
